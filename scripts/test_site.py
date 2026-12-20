@@ -285,6 +285,16 @@ class SiteTest(unittest.TestCase):
         for locale in ("en", "zh"):
             self.assertEqual(people["宋卓奇"][locale]["internship"], "")
 
+    def test_student_distinction_on_home_and_roster(self):
+        for locale, distinction in (("zh", "入选蚂蚁星人才计划"),
+                                    ("en", "Selected for Ant Group’s Ant Star talent program")):
+            home = self.texts[PAGES[locale]["home"]]
+            roster = self.texts[PAGES[locale]["students"]]
+            self.assertEqual(home.count(distinction), 1)
+            self.assertEqual(roster.count(distinction), 1)
+            self.assertRegex(home, rf'马晴川</span>(?:（| \(){distinction}')
+            self.assertRegex(roster, rf'马晴川</span></th><td[^>]*>[^<]+</td><td[^>]*>{distinction}</td>')
+
     def test_uniform_student_links(self):
         groups = json.loads((ROOT / "data/students.json").read_text(encoding="utf-8"))
         people = {person["zh"]["name"]: person for group in groups for person in group["people"]}

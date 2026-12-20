@@ -144,8 +144,8 @@
       },
       {
         "key": "internship",
-        "en": "Internship",
-        "zh": "实习情况"
+        "en": "Internships & Talent Programs",
+        "zh": "实习与人才计划"
       }
     ],
     "people": [
@@ -213,11 +213,13 @@
         "en": {
           "name": "Qingchuan Ma / 马晴川",
           "year": "Year 2 (entered 2025)",
+          "distinction": "Selected for Ant Group’s Ant Star talent program",
           "internship": ""
         },
         "zh": {
           "name": "马晴川",
           "year": "研二（2025级）",
+          "distinction": "入选蚂蚁星人才计划",
           "internship": ""
         }
       },

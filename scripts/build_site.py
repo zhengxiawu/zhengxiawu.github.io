@@ -160,6 +160,8 @@ def student_sections(groups, locale):
             name += f'<div class="person-work">{links}</div>' if links else ""
             for column in columns:
                 value = name if column["key"] == "name" else escape(item.get(column["key"], ""))
+                if column["key"] == "internship" and item.get("distinction"):
+                    value = "<br />".join(filter(None, (value, escape(item["distinction"]))))
                 tag = "th" if column["key"] == "name" else "td"
                 scope = ' scope="row"' if tag == "th" else ""
                 cells.append(f'<{tag}{scope} data-label="{escape(column[locale])}">{value}</{tag}>')
@@ -189,9 +191,10 @@ def student_preview(groups, locale):
         for person in by_id[group_id]["people"]:
             item = person[locale]
             name = f'<span class="student-preview-name">{escape(item["name"])}</span>'
-            if group_id == "alumni" and item.get("destination"):
+            detail = item.get("destination") if group_id == "alumni" else item.get("distinction")
+            if detail:
                 brackets = (" (", ")") if locale == "en" else ("（", "）")
-                name += brackets[0] + escape(item["destination"]) + brackets[1]
+                name += brackets[0] + escape(detail) + brackets[1]
             names.append(name)
         lines.append(
             '<p class="student-preview-line">'
